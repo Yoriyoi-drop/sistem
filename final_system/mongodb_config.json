@@ -1,0 +1,15 @@
+{
+  "mongodb": {
+    "uri": "mongodb://localhost:27017/",
+    "database": "datacenter_final",
+    "collections": {
+      "nodes": "nodes",
+      "security_logs": "security_logs",
+      "metrics": "metrics"
+    }
+  },
+  "fallback": {
+    "enabled": true,
+    "mode": "in_memory"
+  }
+}
