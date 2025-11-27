@@ -16,14 +16,35 @@ from pathlib import Path
 print("🏆 Starting Final DataCenter System with 20-Layer Firewall...")
 
 # 20-Layer Firewall Configuration
+import secrets as sec_secrets
+
+# Generate secure API keys (load from environment or generate)
+def generate_secure_keys():
+    """Generate or load secure API keys"""
+    admin_key = os.getenv('DATACENTER_ADMIN_KEY')
+    user_key = os.getenv('DATACENTER_USER_KEY')
+    mobile_key = os.getenv('DATACENTER_MOBILE_KEY')
+    
+    if not admin_key:
+        admin_key = f"admin_{sec_secrets.token_urlsafe(32)}"
+        print(f"⚠️  Generated DATACENTER_ADMIN_KEY: {admin_key}")
+    if not user_key:
+        user_key = f"user_{sec_secrets.token_urlsafe(32)}"
+        print(f"⚠️  Generated DATACENTER_USER_KEY: {user_key}")
+    if not mobile_key:
+        mobile_key = f"mobile_{sec_secrets.token_urlsafe(32)}"
+        print(f"⚠️  Generated DATACENTER_MOBILE_KEY: {mobile_key}")
+    
+    return {
+        "admin": admin_key,
+        "user": user_key,
+        "mobile": mobile_key
+    }
+
 FIREWALL_LAYERS = {
     "layer_1_ip_whitelist": ["127.0.0.1", "localhost", "192.168.1.0/24"],
     "layer_2_rate_limit": {"max_requests": 100, "time_window": 60},
-    "layer_3_api_keys": {
-        "admin": "admin_" + hashlib.sha256("admin_2024".encode()).hexdigest()[:16],
-        "user": "user_" + hashlib.sha256("user_2024".encode()).hexdigest()[:16],
-        "mobile": "mobile_" + hashlib.sha256("mobile_2024".encode()).hexdigest()[:16]
-    },
+    "layer_3_api_keys": generate_secure_keys(),
     "layer_4_command_whitelist": ["restart", "status", "logs", "uptime", "health"],
     "layer_5_sql_injection_protection": True,
     "layer_6_xss_protection": True,

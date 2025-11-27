@@ -1,0 +1,24 @@
+{
+  "name": "project-ai-global",
+  "version": "1.0.0",
+  "description": "AI Global is a comprehensive platform for orchestrating AI workflows using LangGraph and n8n, with multi-language support and regional optimization for the Asia-Pacific market.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

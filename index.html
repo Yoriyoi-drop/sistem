@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Proyeksi Keuangan - Infinite AI Security Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0a0f1b;
+            --bg-secondary: #1a1f2e;
+            --bg-tertiary: #252b3b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --border-color: #374151;
+        }
+
+        body {
+            background: radial-gradient(ellipse at center, #1e293b 0%, #0a0f1b 100%);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px 0 40px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-placeholder {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-title {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 10px;
+        }
+
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .card-value.positive { color: var(--accent-green); }
+        .card-value.negative { color: var(--accent-orange); }
+
+        .chart-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 40px;
+        }
+
+        .chart-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .table-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            overflow-x: auto;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th, .table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table th {
+            font-weight: 600;
+            color: var(--text-primary);
+            background: var(--bg-tertiary);
+        }
+
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .table .icon {
+            margin-right: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-placeholder">∞</div>
+            <h1>Laporan Proyeksi Keuangan</h1>
+            <p class="subtitle">Infinite AI Security Platform - Estimasi 36 Bulan</p>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="card">
+                <div class="card-title">Total Investasi Awal</div>
+                <div class="card-value">Rp 75.000.000</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Biaya Operasional / Tahun</div>
+                <div class="card-value negative">- Rp 28.000.000</div>
+            </div>
+            <div class="card">
+                <div class="card-title">ROI Proyeksi (3 Tahun)</div>
+                <div class="card-value positive">+320%</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Titik Impas (Break-even)</div>
+                <div class="card-value">Bulan ke-14</div>
+            </div>
+        </div>
+
+        <!-- Chart Section -->
+        <div class="chart-container">
+            <h2 class="chart-title">Alokasi Anggaran (Juta Rupiah)</h2>
+            <canvas id="budgetChart" style="max-height: 400px;"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <h2 class="chart-title">Proyeksi Arus Kas & Runway</h2>
+            <canvas id="cashflowChart" style="max-height: 400px;"></canvas>
+        </div>
+        
+        <div class="chart-container">
+            <h2 class="chart-title">Proyeksi Kumulatif Laba/Rugi</h2>
+            <canvas id="profitabilityChart" style="max-height: 400px;"></canvas>
+        </div>
+
+        <!-- Detailed Table -->
+        <div class="table-container">
+            <h2 class="chart-title">Rincian Biaya Pengembangan & Operasional</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Kategori</th>
+                        <th>Deskripsi</th>
+                        <th>Estimasi Biaya</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><span class="icon">🧠</span>Rekayasa Alur Kerja AI</td>
+                        <td>Desain arsitektur 7 lapis AI + desain orkestrasi multi-agen di n8n</td>
+                        <td>Rp 7.500.000</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><span class="icon">🛠️</span>Pengembangan Node Kustom</td>
+                        <td>Node keamanan, jembatan AI, rantai audit</td>
+                        <td>Rp 12.000.000</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><span class="icon">⚙️</span>Infrastruktur Backend</td>
+                        <td>API Gateway, Load Balancer, Task Runner</td>
+                        <td>Rp 10.000.000</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td><span class="icon">☁️</span>Komputasi & Hosting</td>
+                        <td>Instansi cloud, penyimpanan, dan cadangan</td>
+                        <td>Rp 15.000.000</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td><span class="icon">🔐</span>Keamanan & Enkripsi</td>
+                        <td>Rotasi kunci, model enkripsi, firewall AI</td>
+                        <td>Rp 8.500.000</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td><span class="icon">📊</span>Pemantauan & Logging</td>
+                        <td>Sistem audit, log AI, dan deteksi anomali</td>
+                        <td>Rp 6.000.000</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td><span class="icon">🔧</span>Pemeliharaan</td>
+                        <td>Retainer pengembang 1 tahun</td>
+                        <td>Rp 16.000.000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2024 Infinite AI Security Platform. Laporan ini bersifat rahasia dan hanya untuk tujuan evaluasi internal.</p>
+        </div>
+    </div>
+
+    <script>
+        // Chart.js Global Settings
+        Chart.defaults.font.family = 'Inter';
+        Chart.defaults.color = '#f1f5f9';
+        Chart.defaults.borderColor = '#374151';
+
+        // Budget Allocation Chart (Doughnut)
+        const budgetCtx = document.getElementById('budgetChart').getContext('2d');
+        new Chart(budgetCtx, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    'Rekayasa AI',
+                    'Node Kustom',
+                    'Infrastruktur Backend',
+                    'Komputasi/Hosting',
+                    'Keamanan',
+                    'Pemantauan',
+                    'Pemeliharaan'
+                ],
+                datasets: [{
+                    label: 'Alokasi Anggaran (Juta Rupiah)',
+                    data: [7.5, 12, 10, 15, 8.5, 6, 16],
+                    backgroundColor: [
+                        '#3b82f6', // blue
+                        '#8b5cf6', // purple
+                        '#10b981', // green
+                        '#f59e0b', // orange
+                        '#ef4444', // red
+                        '#06b6d4', // cyan
+                        '#6b7280'  // gray
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                size: 12
+                            },
+                            padding: 20
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed !== null) {
+                                    label += 'Rp ' + new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(context.parsed);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Cash Flow Chart (Line)
+        const cashflowCtx = document.getElementById('cashflowChart').getContext('2d');
+        const monthlyBurn = 28000000 / 12; // Biaya operasional per bulan
+        const initialInvestment = -75000000;
+        let cumulativeCash = [];
+        let monthlyBurnData = [];
+        let labels = [];
+
+        for (let i = 0; i <= 36; i++) {
+            labels.push('Bulan ' + i);
+            cumulativeCash.push(initialInvestment + (i * monthlyBurn));
+            monthlyBurnData.push(-monthlyBurn);
+        }
+
+        new Chart(cashflowCtx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Arus Kas Kumulatif',
+                        data: cumulativeCash,
+                        fill: true,
+                        backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                        borderColor: '#3b82f6',
+                        tension: 0.1
+                    },
+                    {
+                        label: 'Biaya Bulanan',
+                        data: monthlyBurnData,
+                        borderColor: '#ef4444',
+                        borderDash: [5, 5],
+                        fill: false,
+                        pointRadius: 0
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: {
+                            color: '#374151',
+                        },
+                        ticks: {
+                            callback: function(value, index, values) {
+                                return 'Rp ' + new Intl.NumberFormat('id-ID').format(value);
+                            }
+                        }
+                    }
+                },
+                x: {
+                    grid: {
+                        color: '#374151',
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                tooltip: {
+                    mode: 'index',
+                    intersect: false,
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.dataset.label || '';
+                            if (label) {
+                                label += ': ';
+                            }
+                            if (context.parsed.y !== null) {
+                                label += 'Rp ' + new Intl.NumberFormat('id-ID').format(context.parsed.y);
+                            }
+                            return label;
+                        }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Profitability Chart (Line)
+        const profitabilityCtx = document.getElementById('profitabilityChart').getContext('2d');
+        new Chart(profitabilityCtx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Laba/Rugi Kumulatif',
+                    data: cumulativeCash,
+                    fill: {
+                        target: 'origin',
+                        above: 'rgba(16, 185, 129, 0.4)',
+                        below: 'rgba(239, 68, 68, 0.4)'
+                    },
+                    borderColor: cumulativeCash.map(value => value >= 0 ? '#10b981' : '#ef4444'),
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        grid: {
+                            color: '#374151',
+                            zeroLineColor: '#94a3b8',
+                            zeroLineWidth: 2
+                        },
+                        ticks: {
+                            callback: function(value, index, values) {
+                                return 'Rp ' + new Intl.NumberFormat('id-ID').format(value);
+                            }
+                        }
+                    }
+                },
+                x: {
+                    grid: {
+                        color: '#374151',
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    mode: 'index',
+                    intersect: false,
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.dataset.label || '';
+                            if (label) {
+                                label += ': ';
+                            }
+                            if (context.parsed.y !== null) {
+                                const profitLoss = context.parsed.y >= 0 ? 'Laba' : 'Rugi';
+                                label += `${profitLoss}: Rp ` + new Intl.NumberFormat('id-ID').format(Math.abs(context.parsed.y));
+                            }
+                            return label;
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

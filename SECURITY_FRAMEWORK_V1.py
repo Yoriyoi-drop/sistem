@@ -46,11 +46,37 @@ class SecurityFramework:
         self.allowed_commands = {'restart', 'status', 'logs', 'uptime', 'health', 'info'}
         
     def _load_api_keys(self) -> Dict[str, str]:
-        """Load API keys from environment variables (secure practice)"""
+        """Load API keys from environment variables with secure generation"""
+        import secrets
+        
+        # Load from environment or generate secure keys
+        admin_key = os.getenv('ADMIN_API_KEY')
+        user_key = os.getenv('USER_API_KEY')
+        mobile_key = os.getenv('MOBILE_API_KEY')
+        
+        # Generate secure keys if not set
+        if not admin_key:
+            admin_key = f"admin_{secrets.token_urlsafe(32)}"
+            print(f"\n⚠️  SECURITY WARNING: ADMIN_API_KEY not set!")
+            print(f"Generated temporary key: {admin_key}")
+            print("Add this to your .env file: ADMIN_API_KEY={}".format(admin_key))
+        
+        if not user_key:
+            user_key = f"user_{secrets.token_urlsafe(32)}"
+            print(f"⚠️  SECURITY WARNING: USER_API_KEY not set!")
+            print(f"Generated temporary key: {user_key}")
+            print("Add this to your .env file: USER_API_KEY={}".format(user_key))
+        
+        if not mobile_key:
+            mobile_key = f"mobile_{secrets.token_urlsafe(32)}"
+            print(f"⚠️  SECURITY WARNING: MOBILE_API_KEY not set!")
+            print(f"Generated temporary key: {mobile_key}")
+            print("Add this to your .env file: MOBILE_API_KEY={}\n".format(mobile_key))
+        
         return {
-            'admin': os.getenv('ADMIN_API_KEY', 'admin_dev_key_change_in_prod'),
-            'user': os.getenv('USER_API_KEY', 'user_dev_key_change_in_prod'),
-            'mobile': os.getenv('MOBILE_API_KEY', 'mobile_dev_key_change_in_prod')
+            'admin': admin_key,
+            'user': user_key,
+            'mobile': mobile_key
         }
     
     # REAL-TIME ENFORCEMENT LAYERS (1-7)
